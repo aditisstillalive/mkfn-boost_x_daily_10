@@ -3,7 +3,7 @@
 // The entry is up to 4 quote posts on X from @postduluaja, each quoting a different make.fun post in this bounty's
 // pool (from floor post 2130517402744131860 on). This program checks POSTS.json, then copies it to the output folder:
 //   - the file is {"posts": [...]} with 1 to 4 items, each an x.com / twitter.com status URL
-//     (www. / mobile. / i/web forms, a trailing query or fragment, as the house reads them),
+//     over https (www. / mobile. / i/web forms, a trailing ?query or #fragment, as the house reads them),
 //   - no post id repeats in any form of its address,
 //   - no post is make.fun's own (@makefunai), and every named handle is the same account,
 //   - a post whose id dates it outside the entry window only prints a warning; it never fails the run.
@@ -21,7 +21,7 @@ const MAX_POSTS = 4;
 const OPENS = Date.parse('2026-12-12T20:00:00.000Z');
 const CLOSES = Date.parse('2026-12-13T20:00:00.000Z');
 const HOUSE_HANDLE = 'makefunai';
-const STATUS_URL = /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:([A-Za-z0-9_]{1,15})\/status|i\/web\/status)\/(\d{1,20})(?:[/?#].*)?$/i;
+const STATUS_URL = /^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:([A-Za-z0-9_]{1,15})\/status|i\/web\/status)\/(\d{1,20})(?:[?#].*)?$/i;
 
 function fail(message: string): never {
   console.error(`POSTS.json: ${message}`);
